@@ -1,0 +1,35 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{estructura}[2026/10/29 Semantica de tesis de posgrado v6]
+\newcounter{tituloPlan}
+\newcounter{subtituloPlan}[tituloPlan]
+\newcounter{apartadoPlan}[subtituloPlan]
+\renewcommand{\thetituloPlan}{\arabic{tituloPlan}}
+\renewcommand{\thesubtituloPlan}{\thetituloPlan.\arabic{subtituloPlan}}
+\renewcommand{\theapartadoPlan}{\thesubtituloPlan.\arabic{apartadoPlan}}
+\newcommand{\encabezadoGeneralidades}{\section*{I. GENERALIDADES}}
+\newcommand{\encabezadoPlan}{\section*{II. PLAN DE INVESTIGACIÓN}}
+\newcommand{\rotuloPlan}[1]{\subsection*{#1}}
+\newcommand{\tituloPlan}[1]{\refstepcounter{tituloPlan}\subsection*{\thetituloPlan. #1}}
+\newcommand{\subtituloPlan}[1]{\refstepcounter{subtituloPlan}\subsubsection*{\thesubtituloPlan. #1}}
+\newcommand{\subtituloPlanConTabla}[1]{%
+  \subtituloPlan{#1}%
+  \par\nobreak\vspace{12pt}%
+}
+\newcommand{\apartadoPlan}[1]{\refstepcounter{apartadoPlan}\tituloManual{\theapartadoPlan. #1}}
+\newcommand{\itemGeneral}[2]{\generalitem{#1}{#2}}
+\newcommand{\subitemGeneral}[2]{\generalsub{#1}{#2}}
+\newcommand{\rotuloGeneral}[2]{\tituloManual{#1. #2}}
+\newcommand{\rotuloTablaGeneral}[2]{\tituloManualTabla{#1. #2}}
+\newenvironment{listaTrasTitulo}{\begin{listatitulo}}{\end{listatitulo}}
+\newenvironment{listaNormal}{\begin{listacuerpo}}{\end{listacuerpo}}
+\newenvironment{listaRecursos}{\begin{listarecursos}}{\end{listarecursos}}
+\newcommand{\parrafoTesis}[1]{\par #1\par}
+\newenvironment{caratulaInforme}{\clearpage\begingroup\formatoPortada}{\par\clearpage\endgroup}
+\newenvironment{datosPortada}{\par\begingroup\raggedright}{\par\endgroup}
+\newenvironment{hojaPreliminar}[1]{\clearpage\begingroup\estiloHoja{#1}}{\par\clearpage\endgroup}
+\newenvironment{hojaPersonal}[1]{\clearpage\begingroup\estiloPersonal{#1}}{\par\clearpage\endgroup}
+\newenvironment{dedicatoria}[1]{\clearpage\begingroup\null\vfill\estiloPersonal{#1}}{\par\clearpage\endgroup}
+\newcommand{\reservarHoja}[1]{\begin{hojaPreliminar}{#1}\null\end{hojaPreliminar}}
+\newcommand{\reservarContinuacion}{\clearpage\null\clearpage}
+\newcounter{capituloInforme}
+\newcommand{\portadilla}[2]{\clearpage\refstepcounter{capituloInforme}\estiloCapitulo{#1~\Roman{capituloInforme}}{#2}\clearpage}

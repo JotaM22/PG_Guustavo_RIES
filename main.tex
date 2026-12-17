@@ -1,0 +1,100 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage{estilos,tablas,estructura}
+
+\newcommand{\tituloTesis}{Relación entre implementación del Last Planner System y desempeño del control de ejecución del PAD 2E Norte, Shahuindo}
+\newcommand{\universidad}{Universidad Privada Antenor Orrego}
+\newcommand{\gradoTesis}{Maestro en Gerencia de la Construcción Moderna}
+\newcommand{\autorTesis}{Gustavito Alberto Quispe Vare}
+\newcommand{\asesorTesis}{Luis Alvarado Rodríguez}
+\newcommand{\orcidAsesor}{\href{https://orcid.org/0000-0001-6444-2922}{0000-0001-6444-2922}}
+\newcommand{\fechaInforme}{16 de diciembre de 2026}
+\newcommand{\lugarFecha}{\lineaPreliminar{Trujillo, \fechaInforme.}}
+\newcommand{\firmasInforme}{%
+  \dobleFirma
+    {\bloqueFirma{Asesor}{\asesorTesis}{}{\orcidAsesor}}
+    {\bloqueFirma{Autor}{\autorTesis}{}{}}}
+\hypersetup{pdftitle={\tituloTesis},pdfauthor={\autorTesis},pdflang={es-PE}}
+
+\begin{document}
+\begin{caratulaInforme}
+  \institucionPortada{\MakeUppercase{\universidad}}{ESCUELA DE POSGRADO}{figuras/escudo.png}
+  \gradoPortada{TESIS PARA OPTAR EL GRADO DE \MakeUppercase{\gradoTesis}}
+  \bloqueTituloPortada{\MakeUppercase{\tituloTesis}}
+  \begin{datosPortada}
+    \campoPortada{Línea de investigación:}{Ingeniería y Tecnología para el hábitat eficiente}
+    \campoPortada{Sublínea de investigación:}{Gestión de Proyectos de Infraestructura Civil}
+    \rotuloPortada{Autor:}
+    \nombrePortada{Quispe Vare, Gustavito Alberto}
+    \rotuloPortada{Jurado evaluador:}
+    \cargoPortada{Presidente:}{}
+    \cargoPortada{Secretario:}{}
+    \cargoPortada{Vocal:}{}
+    \rotuloPortada{Asesor:}
+    \nombrePortada{Alvarado Rodríguez, Luis}
+    \nombrePortada{Código ORCID: \orcidAsesor}
+    \lugarPortada{Trujillo, 2026}{Modalidad: Distancia}
+  \end{datosPortada}
+\end{caratulaInforme}
+
+\begin{hojaPreliminar}{DECLARACIÓN DE ORIGINALIDAD}
+\parrafoTesis{Yo, \asesorTesis, en mi condición de asesor de la tesis «\tituloTesis», cuyo autor es \autorTesis, declaro que la evaluación de su originalidad comprende el cotejo del texto con las fuentes identificadas en el informe de similitud y el examen de las atribuciones bibliográficas.}
+
+\datoPreliminar{Informe de similitud de Turnitin}{}
+\lineaPreliminar{Índice de similitud: X\%}
+\lineaPreliminar{Fecha del informe: \fechaInforme.}
+
+\parrafoTesis{Para interpretar el porcentaje de similitud es necesario distinguir los pasajes citados de aquellos que requieren una atribución más precisa \href{https://guides.turnitin.com/hc/es/articles/28055535878541}{(Turnitin, s.\,f.)}. En cada coincidencia corresponde comprobar el uso de comillas cuando se reproducen palabras de otra fuente, la identificación del autor de las ideas parafraseadas y la correspondencia entre las citas y las referencias.}
+
+\lugarFecha
+\firmasInforme
+\end{hojaPreliminar}
+
+\begin{hojaPreliminar}{ACREDITACIÓN}
+\parrafoTesis{En calidad de asesor de \autorTesis, me corresponde emitir la conformidad académica de la tesis «\tituloTesis», que el autor presenta ante la Escuela de Posgrado de la \universidad{} para optar el grado de \gradoTesis.}
+
+\parrafoTesis{La revisión comprende la correspondencia entre la pregunta de investigación, los objetivos y los indicadores elegidos para comparar la planificación con el avance de obra. También abarca el sustento de las conclusiones y la atención de las observaciones formuladas durante la asesoría.}
+
+\parrafoTesis{Mediante mi firma dejo constancia de la conformidad con el informe para su evaluación por los miembros del jurado.}
+
+\lugarFecha
+\firmasInforme
+\end{hojaPreliminar}
+
+\begin{hojaPreliminar}{PRESENTACIÓN}
+\parrafoTesis{Señores miembros del jurado:}
+
+\parrafoTesis{Pongo a su consideración la tesis «\tituloTesis», con la que opto el grado de \gradoTesis{} en la \universidad.}
+
+\parrafoTesis{En la construcción del PAD 2E Norte de la Unidad Minera Shahuindo, en Cajamarca, la secuencia de los trabajos plantea una pregunta concreta. ¿En qué medida la preparación de los frentes y el seguimiento de los compromisos se relacionan con el avance de cada semana?}
+
+\parrafoTesis{El \textit{Last Planner System} vincula la planificación por fases con la eliminación anticipada de restricciones, los compromisos semanales y el aprendizaje a partir de su cumplimiento \href{https://leanconstruction.org/lean-topics/last-planner-system/}{(Lean Construction Institute, s.\,f.)}. En esta investigación, cada ciclo permite comparar la aplicación de esas prácticas con el avance valorizado respecto del programa de obra.}
+
+\parrafoTesis{El análisis comprende 23 ciclos de construcción. Dado que el primero y el último cubren solo una parte de la semana, el estudio examina también la relación entre ambas variables en las 21 semanas completas.}
+
+\parrafoTesis{Agradezco la lectura del informe y sus aportes a la interpretación de los resultados.}
+\lugarFecha
+\piePersonal{\autorTesis}
+\end{hojaPreliminar}
+
+\begin{dedicatoria}{Dedicatoria}
+\parrafoTesis{A Dios, por la fortaleza para perseverar y la serenidad para aprender de cada dificultad.}
+\parrafoTesis{A mi familia, por hacer suyo este propósito y por acompañarme con cariño durante las horas de estudio que tantas veces resté a nuestro tiempo juntos.}
+\end{dedicatoria}
+
+\begin{hojaPersonal}{Agradecimiento}
+\parrafoTesis{A mi familia, por la confianza con que alentó mi decisión de cursar la maestría.}
+\parrafoTesis{A los docentes de la Escuela de Posgrado de la \universidad, por enseñarme a examinar cómo las decisiones de planificación se reflejan en el trabajo de los equipos de obra.}
+\parrafoTesis{A mi asesor, \asesorTesis, por su orientación al delimitar la pregunta de investigación y precisar el alcance del análisis.}
+\lineaPreliminar{\autorTesis}
+\end{hojaPersonal}
+
+\reservarHoja{RESUMEN}
+\reservarHoja{ABSTRACT}
+\reservarHoja{ÍNDICE}
+\reservarContinuacion
+\reservarContinuacion
+\reservarHoja{ÍNDICE DE TABLAS}
+\reservarHoja{ÍNDICE DE FIGURAS}
+\portadilla{CAPÍTULO}{Introducción}
+\end{document}
