@@ -42,7 +42,7 @@
   \loop\ifnum\value{page}<\value{finIndice}\relax
     \reservarContinuacion
   \repeat}
-\newcommand{\referenciasInforme}{\clearpage\rotuloPlan{Referencias}\addcontentsline{toc}{section}{Referencias}}
+\newcommand{\referenciasInforme}{\clearpage\phantomsection\rotuloPlan{Referencias}\addcontentsline{toc}{section}{Referencias}}
 \newcommand{\figuraInstrumento}[3]{%
   \par\noindent\begin{minipage}{\linewidth}
   \refstepcounter{figure}\label{fig:#1}%
@@ -59,3 +59,11 @@
   \formatoHojaInstrumento{Anexo \theanexoInforme. #2}{#3}}
 \newcommand{\hojaInstrumento}[1]{%
   \clearpage\formatoHojaInstrumento{Anexo \theanexoInforme\ (continuación)}{#1}}
+
+\RequirePackage{needspace}
+\newcommand{\seccionTesis}[1]{\Needspace{130pt}\subtituloPlan{#1}}
+\newcommand{\divisionTesis}[1]{\Needspace{108pt}\apartadoPlan{#1}}
+\newcommand{\imagenTesis}[4]{\par\noindent\begin{minipage}{\linewidth}
+\setlength{\parskip}{0pt}\setstretch{1.1}\refstepcounter{figure}\label{iv:f#3}\addcontentsline{lof}{figure}{\protect\numberline{\thefigure.}#1}\textbf{Figura \thefigure}\par\emph{#1}\par\medskip
+\makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=#2cm,keepaspectratio]{figuras/iv/#3.pdf}}\par
+\fuenteTabla{#4}\end{minipage}\par}

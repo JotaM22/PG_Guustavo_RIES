@@ -1,8 +1,8 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{estilos}[2026/10/29 Plantilla posgrado - base editorial revisable]
-\RequirePackage[spanish,es-tabla]{babel}
+\IfFileExists{spanish.ldf}{\RequirePackage[spanish,es-tabla]{babel}}{}
 \RequirePackage{fontspec}
-\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Latin Modern Roman}}}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{Latin Modern Roman}}}}
 \RequirePackage[a4paper,margin=2.5cm]{geometry}
 \RequirePackage{graphicx}
 \RequirePackage{array,tabularx,booktabs,multirow,pdflscape,xcolor,colortbl,hhline}
@@ -101,3 +101,4 @@
   \centering\textbf{#1}\par\nobreak\medskip
   \includegraphics[page=#2,width=\linewidth,height=.91\textheight,keepaspectratio]{anexos/instrumentos.pdf}\par
   \endgroup}
+\AtBeginDocument{\widowpenalty=10000\clubpenalty=10000}

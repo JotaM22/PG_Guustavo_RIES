@@ -48,3 +48,6 @@
 \newcommand{\cabeceraMatriz}{\hline
   \textbf{Variable} & \textbf{Definición conceptual} & \textbf{Definición operacional} &
   \textbf{Dimensión} & \textbf{Indicador} & \textbf{Escala y unidad} & \textbf{Ficha}\\\hline}
+
+\newcolumntype{Q}{>{\raggedright\arraybackslash}X}
+\newenvironment{cuadroTesis}[2]{\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{0pt}\setstretch{1.1}\refstepcounter{table}\label{iv:t#2}\addcontentsline{lot}{table}{\protect\numberline{\thetable.}#1}\tituloTabla{\thetable}{#1}\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.34}\small}{\end{minipage}\par}
