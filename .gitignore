@@ -1,0 +1,17 @@
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex*
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.xdv
+/main.pdf
+/build/
+/out/
