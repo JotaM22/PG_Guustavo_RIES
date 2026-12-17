@@ -94,3 +94,10 @@
   \setstretch{1.5}\setlength{\parskip}{0pt}
   \raggedright\textbf{Figura \thefigure}\par\emph{#2}\par\smallskip
   {\centering\includegraphics[page=#1,width=\linewidth,height=.55\textheight,keepaspectratio]{figuras/instrumentos.pdf}\par}}
+
+\newcommand{\formatoHojaInstrumento}[2]{%
+  \begingroup
+  \setstretch{1.15}\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+  \centering\textbf{#1}\par\nobreak\medskip
+  \includegraphics[page=#2,width=\linewidth,height=.91\textheight,keepaspectratio]{anexos/instrumentos.pdf}\par
+  \endgroup}

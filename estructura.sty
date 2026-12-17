@@ -49,3 +49,13 @@
   \addcontentsline{lof}{figure}{\protect\numberline{\thefigure.}#3}%
   \formatoFigura{#2}{#3}
   \end{minipage}\par}
+
+\newcounter{anexoInforme}
+\newcommand{\anexosInforme}{%
+  \clearpage\phantomsection\addcontentsline{toc}{section}{Anexos}}
+\newcommand{\anexoInstrumento}[3]{%
+  \ifnum\value{anexoInforme}>0\relax\clearpage\fi\refstepcounter{anexoInforme}\label{an:#1}%
+  \addcontentsline{toc}{subsection}{Anexo \theanexoInforme. #2}%
+  \formatoHojaInstrumento{Anexo \theanexoInforme. #2}{#3}}
+\newcommand{\hojaInstrumento}[1]{%
+  \clearpage\formatoHojaInstrumento{Anexo \theanexoInforme\ (continuación)}{#1}}
