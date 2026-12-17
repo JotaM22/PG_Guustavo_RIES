@@ -9,3 +9,18 @@
 \newcommand{\tablaSinSangria}{\par\noindent\ignorespaces}
 
 \newcommand{\celdaIndicadores}[1]{\begingroup\setlength{\parskip}{0pt}\begin{itemize}[leftmargin=1.1em,label=--,itemsep=1pt,parsep=0pt,topsep=0pt,partopsep=0pt]#1\end{itemize}\endgroup}
+
+\newcommand{\matrizPrincipal}[1]{%
+  \refstepcounter{table}\label{tab:matriz}%
+  \addcontentsline{lot}{table}{\protect\numberline{\thetable.}#1}%
+  \tituloTabla{\thetable}{#1}}
+\newenvironment{planoMatriz}{%
+  \begin{landscape}\thispagestyle{empty}\iniciotablaHorizontal
+  \setlength{\parskip}{0pt}\setlength{\parindent}{0pt}
+  \fontsize{10}{12}\selectfont\setstretch{1.5}\renewcommand{\arraystretch}{1.14}%
+}{\paginaHorizontalCentro\end{landscape}}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Z}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\cabeceraMatriz}{\hline
+  \textbf{Variable} & \textbf{Definición conceptual} & \textbf{Definición operacional} &
+  \textbf{Dimensión} & \textbf{Indicador} & \textbf{Escala y unidad} & \textbf{Ficha}\\\hline}

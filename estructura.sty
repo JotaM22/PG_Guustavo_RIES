@@ -10,12 +10,12 @@
 \newcommand{\encabezadoPlan}{\section*{II. PLAN DE INVESTIGACIÓN}}
 \newcommand{\rotuloPlan}[1]{\subsection*{#1}}
 \newcommand{\tituloPlan}[1]{\refstepcounter{tituloPlan}\subsection*{\thetituloPlan. #1}}
-\newcommand{\subtituloPlan}[1]{\refstepcounter{subtituloPlan}\subsubsection*{\thesubtituloPlan. #1}}
+\newcommand{\subtituloPlan}[1]{\refstepcounter{subtituloPlan}\subsubsection*{\thesubtituloPlan. \MakeUppercase{#1}}\addcontentsline{toc}{subsection}{\protect\numberline{\thesubtituloPlan.}#1}\nobreak}
 \newcommand{\subtituloPlanConTabla}[1]{%
   \subtituloPlan{#1}%
   \par\nobreak\vspace{12pt}%
 }
-\newcommand{\apartadoPlan}[1]{\refstepcounter{apartadoPlan}\tituloManual{\theapartadoPlan. #1}}
+\newcommand{\apartadoPlan}[1]{\refstepcounter{apartadoPlan}\tituloManual{\theapartadoPlan. #1}\phantomsection\addcontentsline{toc}{subsubsection}{\protect\numberline{\theapartadoPlan.}#1}\nobreak}
 \newcommand{\itemGeneral}[2]{\generalitem{#1}{#2}}
 \newcommand{\subitemGeneral}[2]{\generalsub{#1}{#2}}
 \newcommand{\rotuloGeneral}[2]{\tituloManual{#1. #2}}
@@ -32,5 +32,20 @@
 \newcommand{\reservarHoja}[1]{\begin{hojaPreliminar}{#1}\null\end{hojaPreliminar}}
 \newcommand{\reservarContinuacion}{\clearpage\null\clearpage}
 \newcounter{capituloInforme}
-\newcommand{\portadilla}[2]{\clearpage\refstepcounter{capituloInforme}\setcounter{tituloPlan}{\value{capituloInforme}}\setcounter{subtituloPlan}{0}\setcounter{apartadoPlan}{0}\estiloCapitulo{#1~\Roman{capituloInforme}}{#2}\clearpage}
-\newcommand{\rotuloAnalisis}[1]{\tituloManual{\textit{#1}}}
+\newcommand{\portadilla}[2]{\clearpage\refstepcounter{capituloInforme}\setcounter{tituloPlan}{\value{capituloInforme}}\setcounter{subtituloPlan}{0}\setcounter{apartadoPlan}{0}\estiloCapitulo{#1~\Roman{capituloInforme}}{#2}\clearpage\phantomsection\addcontentsline{toc}{section}{Capítulo \Roman{capituloInforme}. #2}}
+\newcommand{\rotuloAnalisis}[1]{\tituloManual{#1}}
+
+\newcounter{finIndice}
+\newcommand{\indiceInforme}[3]{%
+  \clearpage\setcounter{finIndice}{\numexpr\value{page}+#3\relax}%
+  \begingroup\estiloHoja{#1}\formatoIndice\@starttoc{#2}\par\clearpage\endgroup
+  \loop\ifnum\value{page}<\value{finIndice}\relax
+    \reservarContinuacion
+  \repeat}
+\newcommand{\referenciasInforme}{\clearpage\rotuloPlan{Referencias}\addcontentsline{toc}{section}{Referencias}}
+\newcommand{\figuraInstrumento}[3]{%
+  \par\noindent\begin{minipage}{\linewidth}
+  \refstepcounter{figure}\label{fig:#1}%
+  \addcontentsline{lof}{figure}{\protect\numberline{\thefigure.}#3}%
+  \formatoFigura{#2}{#3}
+  \end{minipage}\par}
