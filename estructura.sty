@@ -67,3 +67,14 @@
 \setlength{\parskip}{0pt}\setstretch{1.1}\refstepcounter{figure}\label{iv:f#3}\addcontentsline{lof}{figure}{\protect\numberline{\thefigure.}#1}\textbf{Figura \thefigure}\par\emph{#1}\par\medskip
 \makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=#2cm,keepaspectratio]{figuras/iv/#3.pdf}}\par
 \fuenteTabla{#4}\end{minipage}\par}
+\newcommand{\anexoDocumento}[2]{%
+  \clearpage\refstepcounter{anexoInforme}\label{an:#1}%
+  \addcontentsline{toc}{subsection}{Anexo \theanexoInforme. #2}%
+  {\centering\bfseries Anexo \theanexoInforme. #2\par}}
+\newcommand{\extractoDocumento}[3]{%
+  \par\noindent\begin{minipage}{\linewidth}
+  \setstretch{1.12}\setlength{\parskip}{0pt}
+  \textit{#1}\par\medskip
+  \makebox[\linewidth][c]{\includegraphics[width=#2\linewidth]{anexos/fuentes/#3.png}}\par
+  \end{minipage}\par}
+\newcommand{\origenDocumento}[1]{\par\begingroup\setstretch{1.12}\small\noindent\textit{Fuente.} #1\par\endgroup}
