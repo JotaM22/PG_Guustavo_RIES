@@ -43,9 +43,9 @@
   \bfseries #1\par\endgroup%
 }
 \newcommand{\bloqueTituloPortada}[1]{%
-  \par\medskip\hrule height .7pt\smallskip
+  \par\vskip 13pt plus 1.4fill\hrule height .7pt\vskip 8pt plus .55fill
   \begingroup\setstretch{\interlineadoTituloTesisPortada}\bfseries #1\par\endgroup
-  \smallskip\hrule height .7pt\bigskip
+  \vskip 8pt plus .55fill\hrule height .7pt\vskip 12pt plus 1.2fill
 }
 \newcommand{\tituloManualTabla}[1]{\par\noindent\textbf{#1}\par\nobreak\vspace{3pt}}
 
@@ -59,12 +59,12 @@
 \newcommand{\institucionPortada}[3]{%
   {\fontsize{14}{17}\selectfont\bfseries #1\par}\medskip
   {\bfseries #2\par}\medskip
-  \includegraphics[height=4.2cm,keepaspectratio]{#3}\par\bigskip}
+  \includegraphics[height=4.2cm,keepaspectratio]{#3}\par\vskip 12pt plus .7fill\relax}
 \newcommand{\campoPortada}[2]{\par\smallskip\noindent\makebox[5.2cm][l]{#1}#2\par}
-\newcommand{\rotuloPortada}[1]{\par\smallskip\noindent\textbf{#1}\par}
-\newcommand{\nombrePortada}[1]{\par\smallskip{\centering #1\par}}
-\newcommand{\cargoPortada}[2]{\par\smallskip\noindent\makebox[3.4cm][l]{#1}#2\strut\par}
-\newcommand{\lugarPortada}[2]{\par\medskip{\centering\bfseries #1\par}\vfill\noindent #2\par}
+\newcommand{\rotuloPortada}[1]{\par\vskip 8pt plus 1fill\relax\noindent\textbf{#1}\par}
+\newcommand{\nombrePortada}[1]{\par\vskip 4pt plus .25fill\relax{\centering #1\par}}
+\newcommand{\cargoPortada}[2]{\par\vskip 4pt plus .2fill\relax\noindent\makebox[3.4cm][l]{#1}#2\strut\par}
+\newcommand{\lugarPortada}[2]{\par\vskip 9pt plus 1fill\relax{\centering\bfseries #1\par}\vskip 14pt plus 1.7fill\relax\noindent #2\par}
 \newcommand{\estiloHoja}[1]{\par{\centering\bfseries #1\par}\nobreak}
 \newcommand{\estiloPersonal}[1]{\raggedleft\setlength{\parskip}{12pt}{\bfseries #1\par}\nobreak}
 \newcommand{\datoPreliminar}[2]{\par\noindent\textbf{#1} #2\par}
