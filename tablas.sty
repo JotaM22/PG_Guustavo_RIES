@@ -14,11 +14,35 @@
   \refstepcounter{table}\label{tab:matriz}%
   \addcontentsline{lot}{table}{\protect\numberline{\thetable.}#1}%
   \tituloTabla{\thetable}{#1}}
+\newsavebox{\bloqueMatriz}
+\newlength{\altoUtilMatriz}
 \newenvironment{planoMatriz}{%
-  \begin{landscape}\thispagestyle{empty}\iniciotablaHorizontal
-  \setlength{\parskip}{0pt}\setlength{\parindent}{0pt}
-  \fontsize{10}{12}\selectfont\setstretch{1.5}\renewcommand{\arraystretch}{1.14}%
-}{\paginaHorizontalCentro\end{landscape}}
+  \begin{landscape}%
+  \thispagestyle{empty}%
+  \setlength{\altoUtilMatriz}{\dimexpr\@colht-38pt\relax}%
+  \begin{lrbox}{\bloqueMatriz}%
+  \begin{minipage}{\linewidth}%
+  \iniciotablaHorizontal
+  \setlength{\parskip}{0pt}\setlength{\parindent}{0pt}%
+  \setstretch{1.5}\fontsize{10}{12}\selectfont
+  \renewcommand{\arraystretch}{1.08}%
+}{%
+  \par\end{minipage}%
+  \end{lrbox}%
+  \par\nointerlineskip
+  \vbox to \@colht{%
+    \setlength{\parskip}{0pt}%
+    \hbox to \linewidth{\hfil
+      \ifdim\dimexpr\ht\bloqueMatriz+\dp\bloqueMatriz\relax>\altoUtilMatriz
+        \resizebox*{!}{\altoUtilMatriz}{\usebox{\bloqueMatriz}}%
+      \else
+        \usebox{\bloqueMatriz}%
+      \fi
+      \hfil}%
+    \paginaHorizontalCentro
+    \kern0pt}%
+  \end{landscape}%
+}
 \newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
 \newcolumntype{Z}{>{\RaggedRight\arraybackslash}X}
 \newcommand{\cabeceraMatriz}{\hline
