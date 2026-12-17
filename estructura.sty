@@ -32,4 +32,5 @@
 \newcommand{\reservarHoja}[1]{\begin{hojaPreliminar}{#1}\null\end{hojaPreliminar}}
 \newcommand{\reservarContinuacion}{\clearpage\null\clearpage}
 \newcounter{capituloInforme}
-\newcommand{\portadilla}[2]{\clearpage\refstepcounter{capituloInforme}\estiloCapitulo{#1~\Roman{capituloInforme}}{#2}\clearpage}
+\newcommand{\portadilla}[2]{\clearpage\refstepcounter{capituloInforme}\setcounter{tituloPlan}{\value{capituloInforme}}\setcounter{subtituloPlan}{0}\setcounter{apartadoPlan}{0}\estiloCapitulo{#1~\Roman{capituloInforme}}{#2}\clearpage}
+\newcommand{\rotuloAnalisis}[1]{\tituloManual{\textit{#1}}}
